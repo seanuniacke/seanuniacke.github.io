@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sean's App Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 28px 0 12px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; transition: border-color 0.15s, background 0.15s;
+    }
+    a.card:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-top: 10px; font-size: 0.72rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--border); color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>App Hub</h1>
+    <div class="sub">Central launcher for hosted dashboards and local home-network tools.</div>
+
+    <h2>Hosted Apps (GitHub Pages)</h2>
+    <div class="grid">
+      <a class="card" href="https://seanuniacke.github.io/canaada-cyber-tracker/">
+        <div class="card-title">Canada Cyber Tracker</div>
+        <div class="card-desc">Daily-synced Canadian cybersecurity incidents, charts, and breach risk calculator.</div>
+        <span class="tag">Public • GitHub Pages</span>
+      </a>
+    </div>
+
+    <h2>Local Home Network (Wi-Fi / LAN Only)</h2>
+    <div class="grid">
+      <a class="card" href="http://192.168.1.124:8000">
+        <div class="card-title">Job Pipeline Dashboard</div>
+        <div class="card-desc">Calgary &amp; Canada Remote matches, board filters, and sync server.</div>
+        <span class="tag">LAN • Port 8000</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
