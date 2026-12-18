@@ -34,14 +34,14 @@
     .container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 32px 24px 64px;
     }
 
-    /* Top Nav (left brand only) */
+    /* Top Nav (Clean, left-aligned only) */
     header {
       display: flex;
       align-items: center;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .brand {
@@ -61,7 +61,7 @@
 
     .brand-text strong {
       display: block;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       letter-spacing: 0.05em;
       font-weight: 800;
     }
@@ -85,7 +85,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 24px;
       backdrop-filter: blur(10px);
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
@@ -100,14 +100,14 @@
     .card-top {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
     .app-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -117,8 +117,8 @@
     }
 
     .card-title {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
+      margin: 0 0 5px;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #f8fafc;
     }
@@ -145,9 +145,10 @@
     }
 
     .card-desc {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       font-size: 0.89rem;
       color: var(--muted);
+      line-height: 1.45;
       flex: 1;
     }
 
@@ -177,7 +178,7 @@
       border-color: var(--accent);
     }
 
-    /* Icon color themes */
+    /* Theme colors matching each logo */
     .icon-cyber   { background: linear-gradient(135deg, rgba(14,165,233,0.28), rgba(99,102,241,0.16)); }
     .icon-jobs    { background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(14,165,233,0.16)); }
     .icon-date    { background: linear-gradient(135deg, rgba(236,72,153,0.28), rgba(168,85,247,0.18)); }
@@ -187,7 +188,7 @@
     .icon-clear   { background: linear-gradient(135deg, rgba(20,184,166,0.28), rgba(56,189,248,0.16)); }
 
     footer {
-      margin-top: 56px;
+      margin-top: 64px;
       text-align: center;
       font-size: 0.8rem;
       color: #64748b;
@@ -221,7 +222,7 @@
       <article class="card">
         <div class="card-top">
           <div class="app-icon icon-cyber">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <defs>
                 <linearGradient id="gCyber" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#38bdf8"/>
@@ -247,7 +248,7 @@
       <article class="card">
         <div class="card-top">
           <div class="app-icon icon-jobs">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <defs>
                 <linearGradient id="gJobs" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#60a5fa"/>
@@ -273,145 +274,4 @@
       <article class="card">
         <div class="card-top">
           <div class="app-icon icon-date">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="gDate" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#f472b6"/>
-                  <stop offset="100%" stop-color="#a855f7"/>
-                </linearGradient>
-              </defs>
-              <circle cx="12" cy="12" r="9" fill="url(#gDate)" fill-opacity="0.20" stroke="url(#gDate)" stroke-width="1.8"/>
-              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="url(#gDate)" stroke-width="1.2" opacity="0.65"/>
-              <circle cx="12" cy="12" r="3.4" fill="#0f172a" stroke="#f472b6" stroke-width="1.6"/>
-              <path d="M12 13.4s-1.5-.9-1.5-1.9a.85.85 0 0 1 1.5-.5.85.85 0 0 1 1.5.5c0 1-1.5 1.9-1.5 1.9z" fill="#fbcfe8"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="card-title">Date Night</h2>
-            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
-          </div>
-        </div>
-        <p class="card-desc">Interactive spinning-wheel selector and spontaneity planner for custom date nights.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/date-night/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-
-      <!-- 4. SAT: Seamless Applicant Tracking -->
-      <article class="card">
-        <div class="card-top">
-          <div class="app-icon icon-sat">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="gSat" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#34d399"/>
-                  <stop offset="100%" stop-color="#22d3ee"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="3" width="16" height="18" rx="2.5" fill="url(#gSat)" fill-opacity="0.20" stroke="url(#gSat)" stroke-width="1.8"/>
-              <path d="M8.5 9.2l1.6 1.6 3.2-3.2" stroke="#d1fae5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="8.5" y1="14" x2="15.5" y2="14" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="8.5" y1="17" x2="13" y2="17" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="card-title">SAT: Applicant Tracking</h2>
-            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
-          </div>
-        </div>
-        <p class="card-desc">Seamless Applicant Tracking web app to organize roles, statuses, and application progress.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/SAT-Seamless-Applicant-Tracking/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-
-      <!-- 5. Stu's Meal Planner -->
-      <article class="card">
-        <div class="card-top">
-          <div class="app-icon icon-meal">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="gMeal" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#fbbf24"/>
-                  <stop offset="100%" stop-color="#f87171"/>
-                </linearGradient>
-              </defs>
-              <circle cx="12" cy="13" r="7" fill="url(#gMeal)" fill-opacity="0.20" stroke="url(#gMeal)" stroke-width="1.8"/>
-              <path d="M9 13a3 3 0 0 1 6 0" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M12 3.5v2.2M7.5 4.8l1.1 1.6M16.5 4.8l-1.1 1.6" stroke="url(#gMeal)" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="card-title">Stu's Meal Planner</h2>
-            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
-          </div>
-        </div>
-        <p class="card-desc">Weekly meal planning, recipe organization, and quick grocery prep in one clean view.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/stus-meal-planner/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-
-      <!-- 6. Block Clash -->
-      <article class="card">
-        <div class="card-top">
-          <div class="app-icon icon-block">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="gBlock" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#fb923c"/>
-                  <stop offset="100%" stop-color="#facc15"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="4" width="7" height="7" rx="1.5" fill="url(#gBlock)" fill-opacity="0.85"/>
-              <rect x="13" y="4" width="7" height="7" rx="1.5" fill="url(#gBlock)" fill-opacity="0.35" stroke="url(#gBlock)" stroke-width="1.6"/>
-              <rect x="4" y="13" width="7" height="7" rx="1.5" fill="url(#gBlock)" fill-opacity="0.35" stroke="url(#gBlock)" stroke-width="1.6"/>
-              <rect x="13" y="13" width="7" height="7" rx="1.5" fill="url(#gBlock)" fill-opacity="0.85"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="card-title">Block Clash</h2>
-            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
-          </div>
-        </div>
-        <p class="card-desc">Browser-based block puzzle and strategy game prototype built for quick play.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/block-clash/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-
-      <!-- 7. ClearPath -->
-      <article class="card">
-        <div class="card-top">
-          <div class="app-icon icon-clear">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="gClear" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#2dd4bf"/>
-                  <stop offset="100%" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-              <path d="M4 18c3.5-8 8.5-4 12-12" stroke="url(#gClear)" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="4" cy="18" r="2.2" fill="#2dd4bf"/>
-              <circle cx="16" cy="6" r="2.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
-              <path d="M13 6h6" stroke="url(#gClear)" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="card-title">ClearPath</h2>
-            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
-          </div>
-        </div>
-        <p class="card-desc">Guided planning and workflow app hosted directly on GitHub Pages.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/ClearPath/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      © 2026 Classic Stu Solutions • Hosted on GitHub Pages
-    </footer>
-  </div>
-</body>
-</html>
+            <svg width="34" height="34" viewBox="0 0
