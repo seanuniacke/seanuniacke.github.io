@@ -3,275 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Classic Stu Solutions — App Hub</title>
+  <title>Classic Stu Solutions — App Portal</title>
   <style>
     :root {
-      --bg: #070d19;
-      --surface: rgba(20, 30, 48, 0.78);
-      --surface-hover: rgba(28, 42, 68, 0.94);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(56, 189, 248, 0.55);
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-hover: #26354d;
+      --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --lan-badge: #f59e0b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background:
-        radial-gradient(900px 420px at 18% -10%, rgba(56, 189, 248, 0.14), transparent 70%),
-        radial-gradient(700px 360px at 88% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
-        linear-gradient(180deg, #0b1426 0%, var(--bg) 55%, #050a14 100%);
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 32px 24px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.25rem;
     }
 
     header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 38px;
+      text-align: center;
+      margin-bottom: 2.25rem;
+      max-width: 720px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: inherit;
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
     }
 
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.30));
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 1.15rem;
-      letter-spacing: 0.05em;
-      font-weight: 800;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.82rem;
+    header p {
       color: var(--muted);
+      font-size: 0.98rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      width: 100%;
+      max-width: 980px;
     }
 
-    .card {
+    .app-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      background: var(--surface);
+      gap: 0.65rem;
+      background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    .app-card:hover,
+    .app-card:focus-visible {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--accent);
+      outline: none;
     }
 
-    .card-top {
+    .app-header {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 0.85rem;
     }
 
     .app-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: #0f172a;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #f8fafc;
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .card-desc {
-      margin: 0 0 22px;
-      font-size: 0.89rem;
-      color: var(--muted);
-      line-height: 1.48;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .launch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: #e2e8f0;
-      font-size: 0.83rem;
+    .app-title {
+      font-size: 1.08rem;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
     }
 
-    .launch-btn:hover {
-      color: #070d19;
-      background: var(--accent);
-      border-color: var(--accent);
+    .app-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .badge {
+      align-self: flex-start;
+      margin-top: auto;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .badge.lan {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--lan-badge);
     }
 
     footer {
-      margin-top: 64px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
+      margin-top: 2.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a class="brand" href="#">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cssGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#6366f1"/>
-            </linearGradient>
-          </defs>
-          <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="url(#cssGrad)"/>
-          <polygon points="32,9 53,21 53,43 32,55 11,43 11,21" fill="#0b1426" fill-opacity="0.35"/>
-          <path d="M40 23c-2-3-5.5-4.5-9.5-4.5-5.2 0-9 2.6-9 6.6 0 4.2 3.8 5.8 9.2 6.8 5.2 1 8.8 2.4 8.8 6.5 0 4.2-3.9 7.1-9.6 7.1-4.6 0-8.4-1.8-10.4-4.8" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <div class="brand-text">
-          <strong>CLASSIC STU SOLUTIONS</strong>
-          <span>Software &amp; Systems Hub</span>
-        </div>
-      </a>
-    </header>
+  <header>
+    <h1>Classic Stu Solutions</h1>
+    <p>Personal web apps, tools, and local home-lab services.</p>
+  </header>
 
-    <main class="grid">
-      <!-- 1. Canada Cyber Tracker -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/cyber-tracker.png" alt="Canada Cyber Tracker logo" />
-          <h2 class="card-title">Canada Cyber Tracker</h2>
-        </div>
-        <p class="card-desc">Daily-synced Canadian cybersecurity incidents, threat analytics, and breach risk calculator.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/canaada-cyber-tracker/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
+  <main class="grid">
+    <a class="app-card" href="https://seanuniacke.github.io/date-nite/" target="_blank" rel="noopener noreferrer">
+      <div class="app-header">
+        <div class="app-icon" aria-hidden="true">🌙</div>
+        <div class="app-title">Date Nite</div>
+      </div>
+      <div class="app-desc">Quick date-night planner and idea picker.</div>
+      <span class="badge">GitHub Pages</span>
+    </a>
 
-      <!-- 2. Job Pipeline Dashboard -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/job-pipeline.png" alt="Job Pipeline Dashboard logo" />
-          <h2 class="card-title">Job Pipeline Dashboard</h2>
-        </div>
-        <p class="card-desc">Calgary &amp; Canada Remote job aggregator, board filters, ATS matching, and outreach generator.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/job-hunting-pipeline/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
+    <a class="app-card" href="https://seanuniacke.github.io/meal-planner/" target="_blank" rel="noopener noreferrer">
+      <div class="app-header">
+        <div class="app-icon" aria-hidden="true">🍽️</div>
+        <div class="app-title">Stu's Meal Planner</div>
+      </div>
+      <div class="app-desc">Weekly meal ideas and planning helper.</div>
+      <span class="badge">GitHub Pages</span>
+    </a>
 
-      <!-- 3. Date Night -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/date-night.png" alt="Date Night logo" />
-          <h2 class="card-title">Date Night</h2>
-        </div>
-        <p class="card-desc">Interactive spinning-wheel selector and spontaneity planner for custom date nights.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/date-night/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
+    <a class="app-card" href="https://seanuniacke.github.io/block-clash/" target="_blank" rel="noopener noreferrer">
+      <div class="app-header">
+        <div class="app-icon" aria-hidden="true">🧩</div>
+        <div class="app-title">Clash of Lorna</div>
+      </div>
+      <div class="app-desc">Custom block-puzzle browser game.</div>
+      <span class="badge">GitHub Pages</span>
+    </a>
 
-      <!-- 4. SAT: Applicant Tracking -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/sat.png" alt="SAT Applicant Tracking logo" />
-          <h2 class="card-title">SAT: Applicant Tracking</h2>
-        </div>
-        <p class="card-desc">Seamless Applicant Tracking web app to organize roles, statuses, and application progress.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/SAT-Seamless-Applicant-Tracking/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
+    <a class="app-card" href="https://seanuniacke.github.io/canada-cyber-tracker/" target="_blank" rel="noopener noreferrer">
+      <div class="app-header">
+        <div class="app-icon" aria-hidden="true">🛡️</div>
+        <div class="app-title">Canada Cyber Tracker</div>
+      </div>
+      <div class="app-desc">2026 cybersecurity incident tracker and breach risk calculator.</div>
+      <span class="badge">GitHub Pages</span>
+    </a>
 
-      <!-- 5. Stu's Meal Planner -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/meal-planner.png" alt="Stu's Meal Planner logo" />
-          <h2 class="card-title">Stu's Meal Planner</h2>
+    <!-- Calibre Content Server (LAN only) -->
+    <a class="app-card" href="http://192.168.1.124:8080" target="_blank" rel="noopener noreferrer">
+      <div class="app-header">
+        <div class="app-icon">
+          <img src="icons/calibre.svg" alt="Calibre Library icon" />
         </div>
-        <p class="card-desc">Weekly meal planning, recipe organization, and quick grocery prep in one clean view.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/stus-meal-planner/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
+        <div class="app-title">Calibre Library</div>
+      </div>
+      <div class="app-desc">Personal e-book reader and content server (192.168.1.124).</div>
+      <span class="badge lan">Home Wi-Fi Only</span>
+    </a>
+  </main>
 
-      <!-- 6. Block Clash -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/block-clash.png" alt="Block Clash logo" />
-          <h2 class="card-title">Block Clash</h2>
-        </div>
-        <p class="card-desc">Browser-based block puzzle and strategy game prototype built for quick play.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/block-clash/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-
-      <!-- 7. ClearPath -->
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="./icons/clearpath.png" alt="ClearPath logo" />
-          <h2 class="card-title">ClearPath</h2>
-        </div>
-        <p class="card-desc">Guided planning and workflow app hosted directly on GitHub Pages.</p>
-        <div class="card-footer">
-          <a class="launch-btn" href="https://seanuniacke.github.io/ClearPath/" target="_blank" rel="noopener">Launch App ↗</a>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      © 2026 Classic Stu Solutions
-    </footer>
-  </div>
+  <footer>
+    Classic Stu Solutions Portal
+  </footer>
 </body>
 </html>
