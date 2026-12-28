@@ -94,7 +94,6 @@
       background: #0f172a;
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -102,7 +101,8 @@
     .app-icon img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      display: block;
     }
 
     .app-title {
@@ -150,7 +150,9 @@
   <main class="grid">
     <a class="app-card" href="https://seanuniacke.github.io/date-nite/" target="_blank" rel="noopener noreferrer">
       <div class="app-header">
-        <div class="app-icon" aria-hidden="true">🌙</div>
+        <div class="app-icon">
+          <img src="icons/date-nite.png" alt="Date Nite icon" />
+        </div>
         <div class="app-title">Date Nite</div>
       </div>
       <div class="app-desc">Quick date-night planner and idea picker.</div>
@@ -159,7 +161,9 @@
 
     <a class="app-card" href="https://seanuniacke.github.io/meal-planner/" target="_blank" rel="noopener noreferrer">
       <div class="app-header">
-        <div class="app-icon" aria-hidden="true">🍽️</div>
+        <div class="app-icon">
+          <img src="icons/meal-planner.png" alt="Stu's Meal Planner icon" />
+        </div>
         <div class="app-title">Stu's Meal Planner</div>
       </div>
       <div class="app-desc">Weekly meal ideas and planning helper.</div>
@@ -168,7 +172,9 @@
 
     <a class="app-card" href="https://seanuniacke.github.io/block-clash/" target="_blank" rel="noopener noreferrer">
       <div class="app-header">
-        <div class="app-icon" aria-hidden="true">🧩</div>
+        <div class="app-icon">
+          <img src="icons/block-clash.png" alt="Clash of Lorna icon" />
+        </div>
         <div class="app-title">Clash of Lorna</div>
       </div>
       <div class="app-desc">Custom block-puzzle browser game.</div>
@@ -177,18 +183,23 @@
 
     <a class="app-card" href="https://seanuniacke.github.io/canada-cyber-tracker/" target="_blank" rel="noopener noreferrer">
       <div class="app-header">
-        <div class="app-icon" aria-hidden="true">🛡️</div>
+        <div class="app-icon">
+          <img src="icons/canada-cyber-tracker.png" alt="Canada Cyber Tracker icon" />
+        </div>
         <div class="app-title">Canada Cyber Tracker</div>
       </div>
       <div class="app-desc">2026 cybersecurity incident tracker and breach risk calculator.</div>
       <span class="badge">GitHub Pages</span>
     </a>
 
-    <!-- Calibre Content Server (LAN only) -->
     <a class="app-card" href="http://192.168.1.124:8080" target="_blank" rel="noopener noreferrer">
       <div class="app-header">
         <div class="app-icon">
-          <img src="icons/calibre.png" alt="Calibre Library icon" />
+          <img
+            src="icons/calibre.png"
+            alt="Calibre Library icon"
+            onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#38bdf8&quot; stroke-width=&quot;2&quot;><path d=&quot;M4 19.5A2.5 2.5 0 0 1 6.5 17H20&quot;/><path d=&quot;M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z&quot;/></svg>'}));"
+          />
         </div>
         <div class="app-title">Calibre Library</div>
       </div>
