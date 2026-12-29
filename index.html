@@ -3,106 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Classic Stu Solutions</title>
+  <title>Classic Stu Solutions — App Hub</title>
   <style>
     :root {
-      --bg: #0b0f1d;
-      --surface: #121829;
-      --surface-hover: #182138;
-      --border: #232d47;
-      --text: #f1f5f9;
+      --bg: #070d19;
+      --bg-glow: #0f1f38;
+      --surface: rgba(20, 30, 48, 0.72);
+      --surface-hover: rgba(28, 41, 66, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --btn-bg: #171f34;
-      --btn-border: #2d3a5c;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #151e38 0%, var(--bg) 60%);
-      color: var(--text);
+      margin: 0;
       min-height: 100vh;
-      padding: 2.5rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(700px 360px at 85% 15%, rgba(99, 102, 241, 0.10), transparent 70%),
+        linear-gradient(180deg, #0b1426 0%, var(--bg) 55%, #050a14 100%);
+      line-height: 1.5;
     }
 
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top Nav */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 1024px) {
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.6rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 290px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .card:hover {
+      transform: translateY(-3px);
       background: var(--surface-hover);
-      border-color: #394b75;
-      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     .card-top {
       display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .icon-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      overflow: hidden;
+      justify-content: center;
       flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: #0d1322;
-    }
-
-    .icon-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card-title {
-      font-size: 1.25rem;
+      margin: 0 0 6px;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .badge-dot.lan {
+      background: var(--amber);
     }
 
     .card-desc {
+      margin: 0 0 20px;
+      font-size: 0.89rem;
       color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.55;
-      margin-bottom: 1.75rem;
+      flex: 1;
     }
 
     .card-footer {
@@ -113,144 +211,246 @@
     .launch-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.6rem 1.05rem;
-      border-radius: 10px;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 600;
+      gap: 6px;
       text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      color: #e2e8f0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
     }
 
     .launch-btn:hover {
-      background: #222e4d;
-      border-color: #4f679e;
+      color: #070d19;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Icon color accents */
+    .icon-cyber    { background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(56,189,248,0.06)); color: #38bdf8; }
+    .icon-jobs     { background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(99,102,241,0.08)); color: #60a5fa; }
+    .icon-date     { background: linear-gradient(135deg, rgba(236,72,153,0.22), rgba(168,85,247,0.08)); color: #f472b6; }
+    .icon-clash    { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(239,68,68,0.08)); color: #fbbf24; }
+    .icon-resume   { background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,182,212,0.08)); color: #34d399; }
+    .icon-commute  { background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(20,184,166,0.08)); color: #2dd4bf; }
+    .icon-regiment { background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(244,63,94,0.08)); color: #c084fc; }
+    .icon-calibre  { background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(56,189,248,0.08)); color: #fbbf24; }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
-  <main class="grid">
-    <article class="card">
-      <div>
-        <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/canada-cyber-tracker.png" alt="Canada Cyber Tracker" />
-          </div>
-          <h2 class="card-title">Canada Cyber Tracker</h2>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <!-- Classic Stu Solutions Hexagon "S" Logo -->
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cssGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="url(#cssGrad)"/>
+          <polygon points="32,9 53,21 53,43 32,55 11,43 11,21" fill="#0b1426" fill-opacity="0.35"/>
+          <path d="M40 23c-2-3-5.5-4.5-9.5-4.5-5.2 0-9 2.6-9 6.6 0 4.2 3.8 5.8 9.2 6.8 5.2 1 8.8 2.4 8.8 6.5 0 4.2-3.9 7.1-9.6 7.1-4.6 0-8.4-1.8-10.4-4.8" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <strong>CLASSIC STU SOLUTIONS</strong>
+          <span>Software &amp; Systems Hub</span>
         </div>
-        <p class="card-desc">
-          Daily-synced Canadian cybersecurity incidents, threat analytics, and breach risk calculator.
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/canada-cyber-tracker/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+      </a>
 
-    <article class="card">
-      <div>
-        <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/job-pipeline-dashboard.png" alt="Job Pipeline Dashboard" />
-          </div>
-          <h2 class="card-title">Job Pipeline Dashboard</h2>
-        </div>
-        <p class="card-desc">
-          Calgary &amp; Canada Remote job aggregator, board filters, ATS matching, and outreach generator.
-        </p>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        8 Apps Active
       </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/job-pipeline/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+    </header>
 
-    <article class="card">
-      <div>
-        <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/date-night.png" alt="Date Night" />
-          </div>
-          <h2 class="card-title">Date Night</h2>
-        </div>
-        <p class="card-desc">
-          Interactive spinning-wheel selector and spontaneity planner for custom date nights.
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/date-night/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+    <section class="hero">
+      <h1>Classic Stu Solutions<br/>App Hub</h1>
+      <p>Central launcher for hosted dashboards, applications, and tools. Engineered for Calgary &amp; Canada.</p>
+    </section>
 
-    <article class="card">
-      <div>
+    <main class="grid">
+      <!-- 1. Canada Cyber Tracker -->
+      <article class="card">
         <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/sat-applicant-tracking.png" alt="SAT: Applicant Tracking" />
+          <div class="app-icon icon-cyber">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m12 8-1.2 2.5L8.5 11l1.8 1.5-.5 2.5L12 13.8l2.2 1.2-.5-2.5L15.5 11l-2.3-.5L12 8z"/>
+            </svg>
           </div>
-          <h2 class="card-title">SAT: Applicant Tracking</h2>
+          <div>
+            <h2 class="card-title">Canada Cyber Tracker</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
         </div>
-        <p class="card-desc">
-          Seamless Applicant Tracking web app to organize roles, statuses, and application progress.
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/SAT-Seamless-Applicant-Tracking/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">Daily-synced Canadian cybersecurity incidents, threat analytics, and breach risk calculator.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/canaada-cyber-tracker/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
 
-    <article class="card">
-      <div>
+      <!-- 2. Job Pipeline Dashboard -->
+      <article class="card">
         <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/stus-meal-planner.png" alt="Stu's Meal Planner" />
+          <div class="app-icon icon-jobs">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
           </div>
-          <h2 class="card-title">Stu's Meal Planner</h2>
+          <div>
+            <h2 class="card-title">Job Pipeline Dashboard</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
         </div>
-        <p class="card-desc">
-          Weekly meal planning, recipe organization, and quick grocery prep in one clean view.
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/stus-meal-planner/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">Calgary &amp; Canada Remote job aggregator, board filters, ATS matching, and outreach generator.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/job-hunting-pipeline/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
 
-    <article class="card">
-      <div>
+      <!-- 3. Date Nite -->
+      <article class="card">
         <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/block-clash.png" alt="Block Clash" />
+          <div class="app-icon icon-date">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+              <path d="M12 14.2s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.8 1.4 1.4 0 0 1 2.5.8c0 1.7-2.5 3.2-2.5 3.2z"/>
+            </svg>
           </div>
-          <h2 class="card-title">Block Clash</h2>
+          <div>
+            <h2 class="card-title">Date Nite</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
         </div>
-        <p class="card-desc">
-          Browser-based block puzzle and strategy game prototype built for quick play.
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="https://seanuniacke.github.io/block-clash/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">Interactive spinning-wheel selector and spontaneity planner for custom date nights.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/date-nite/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
 
-    <article class="card">
-      <div>
+      <!-- 4. Clash of Lorna -->
+      <article class="card">
         <div class="card-top">
-          <div class="icon-box">
-            <img src="icons/calibre.png" alt="Calibre Library" />
+          <div class="app-icon icon-clash">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 17.5 3 6V3h3l11.5 11.5"/>
+              <path d="M13 19l6-6"/>
+              <path d="m16 16 4 4"/>
+              <path d="m19 21 2-2"/>
+              <path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/>
+            </svg>
           </div>
-          <h2 class="card-title">Calibre Library</h2>
+          <div>
+            <h2 class="card-title">Clash of Lorna</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
         </div>
-        <p class="card-desc">
-          Personal e-book reader and content server (LAN only · 192.168.1.124).
-        </p>
-      </div>
-      <div class="card-footer">
-        <a class="launch-btn" href="http://192.168.1.124:8080" target="_blank" rel="noopener noreferrer">Open Library ↗</a>
-      </div>
-    </article>
-  </main>
+        <p class="card-desc">Custom multiplayer strategy game prototype, real-time tactics, and simulation arena.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/clash-of-lorna/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
+
+      <!-- 5. AI Resume Tailor & Cover Letter Builder -->
+      <article class="card">
+        <div class="card-top">
+          <div class="app-icon icon-resume">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">AI Resume Tailor &amp; Cover Letter Builder</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
+        </div>
+        <p class="card-desc">Canadian job application optimizer, ATS keyword analyzer, and custom cover letter tailor.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
+
+      <!-- 6. Calgary Commuter & Weather Hub -->
+      <article class="card">
+        <div class="card-top">
+          <div class="app-icon icon-commute">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 16l4-7 4 5 4-6 6 8"/>
+              <path d="M4 19h16"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Calgary Commuter &amp; Weather Hub</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
+        </div>
+        <p class="card-desc">Real-time Calgary transit, local weather, ski conditions, and commute tracker.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
+
+      <!-- 7. The 90th Foot -->
+      <article class="card">
+        <div class="card-top">
+          <div class="app-icon icon-regiment">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              <path d="M12 7v10M8 11h8"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">The 90th Foot</h2>
+            <span class="badge"><span class="badge-dot"></span>GitHub Pages</span>
+          </div>
+        </div>
+        <p class="card-desc">Interactive historical game prototype and regimental showcase built with Godot Engine 4.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="https://seanuniacke.github.io/" target="_blank" rel="noopener">Launch App ↗</a>
+        </div>
+      </article>
+
+      <!-- 8. Calibre Library (LAN Content Server) -->
+      <article class="card">
+        <div class="card-top">
+          <div class="app-icon icon-calibre">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <path d="M9 7h7M9 11h5"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Calibre Library</h2>
+            <span class="badge"><span class="badge-dot lan"></span>LAN · 192.168.1.124</span>
+          </div>
+        </div>
+        <p class="card-desc">Personal e-book library and content server for reading on home Wi-Fi.</p>
+        <div class="card-footer">
+          <a class="launch-btn" href="http://192.168.1.124:8080" target="_blank" rel="noopener">Open Library ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      © 2026 Classic Stu Solutions • Hosted on GitHub Pages
+    </footer>
+  </div>
 </body>
 </html>
